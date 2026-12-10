@@ -3,6 +3,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ListService, LocalizationPipe } from '@abp/ng.core';
 import { Confirmation, ConfirmationService } from '@abp/ng.theme.shared';
+import { EMPTY, catchError } from 'rxjs';
 import { ItemDespensaService } from '../proxy/despensa';
 import type {
   GetItemDespensaListDto,
@@ -46,7 +47,7 @@ export class PantryComponent implements OnInit {
     this.hookToList();
   }
 
-  private hookToList(): void {
+ private hookToList(): void {
     const queryCreator = (query: { skipCount?: number; maxResultCount?: number; sorting?: string }) => {
       const input: GetItemDespensaListDto = {
         incluirConsumidos: this.includeConsumed(),
@@ -54,7 +55,15 @@ export class PantryComponent implements OnInit {
         maxResultCount: query.maxResultCount ?? 10,
         sorting: query.sorting,
       };
-      return this.itemDespensaService.getList(input);
+     return this.itemDespensaService.getList(input).pipe(
+        catchError(() => {
+          this.items.set([]);
+          this.totalCount.set(0);
+          this.hasError.set(true);
+          this.loading.set(false);
+          return EMPTY;
+        })
+      );
     };
 
     this.list.hookToQuery(queryCreator).subscribe({

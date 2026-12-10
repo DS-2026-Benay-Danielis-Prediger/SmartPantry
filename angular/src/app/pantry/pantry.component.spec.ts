@@ -81,29 +81,51 @@ describe('PantryComponent', () => {
     expect(component.loading()).toBe(true);
   });
 
-  it('debe mostrar el estado de error cuando falla la carga', () => {
-    itemDespensaServiceMock.getList.mockReturnValue(throwError(() => new Error('Error de red')));
+it('debe mostrar el estado de error cuando falla la carga', async () => {
+  vi.useFakeTimers();
+  itemDespensaServiceMock.getList.mockReturnValue(
+    throwError(() => new Error('Error de red'))
+  );
 
+  try {
+    fixture.detectChanges();
+    component.loadItems();
+    await vi.advanceTimersByTimeAsync(300);
     fixture.detectChanges();
 
     expect(component.hasError()).toBe(true);
-  });
-
-  it('debe mostrar el estado de lista vacía cuando no hay ítems', () => {
+  } finally {
+    vi.useRealTimers();
+  }
+});
+  it('debe mostrar el estado de lista vacía cuando no hay ítems', async () => {
+    vi.useFakeTimers();
     itemDespensaServiceMock.getList.mockReturnValue(of({ items: [], totalCount: 0 }));
 
     fixture.detectChanges();
+    component.loadItems();
+    await vi.advanceTimersByTimeAsync(300);
+    fixture.detectChanges();
 
     expect(component.items().length).toBe(0);
+    vi.useRealTimers();
   });
 
-  it('debe mostrar los resultados cuando hay ítems en la despensa', () => {
+  it('debe mostrar los resultados cuando hay ítems en la despensa', async () => {
+    vi.useFakeTimers();
+    itemDespensaServiceMock.getList.mockReturnValue(
+      of({ items: mockItems, totalCount: mockItems.length })
+    );
+
+    fixture.detectChanges();
+    component.loadItems();
+    await vi.advanceTimersByTimeAsync(300);
     fixture.detectChanges();
 
     expect(component.items().length).toBe(1);
     expect(component.items()[0].nombreProducto).toBe('Leche');
+    vi.useRealTimers();
   });
-
   it('no debe llamar a update cuando la edición tiene datos inválidos', () => {
     fixture.detectChanges();
     component.startEdit(mockItems[0]);
