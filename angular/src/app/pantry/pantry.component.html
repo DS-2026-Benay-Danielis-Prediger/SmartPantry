@@ -1,0 +1,120 @@
+<div class="container-fluid px-3 px-md-4 py-3 overflow-x-hidden">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+    <h2 class="mb-0 text-break">{{ '::Menu:Pantry' | abpLocalization }}</h2>
+    <div class="form-check">
+      <input
+        id="includeConsumed"
+        type="checkbox"
+        class="form-check-input"
+        [checked]="includeConsumed()"
+        (change)="toggleConsumed()"
+      />
+      <label for="includeConsumed" class="form-check-label">
+        {{ '::Pantry:IncludeConsumed' | abpLocalization }}
+      </label>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="alert alert-info mb-0" role="status">
+      {{ '::Pantry:Loading' | abpLocalization }}
+    </div>
+  } @else if (hasError()) {
+    <div class="alert alert-danger d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-0" role="alert">
+      <span>{{ '::Pantry:ErrorLoading' | abpLocalization }}</span>
+      <button type="button" class="btn btn-sm btn-outline-danger" (click)="retry()">
+        {{ '::Pantry:Retry' | abpLocalization }}
+      </button>
+    </div>
+  } @else if (items().length === 0) {
+    <div class="alert alert-secondary mb-0">
+      {{ '::Pantry:EmptyList' | abpLocalization }}
+    </div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-striped align-middle mb-0">
+        <thead>
+          <tr>
+            <th>{{ '::Pantry:Product' | abpLocalization }}</th>
+            <th>{{ '::Pantry:Quantity' | abpLocalization }}</th>
+            <th>{{ '::Pantry:Unit' | abpLocalization }}</th>
+            <th>{{ '::Pantry:ExpirationDate' | abpLocalization }}</th>
+            <th>{{ '::Pantry:Status' | abpLocalization }}</th>
+            <th>{{ '::Pantry:Actions' | abpLocalization }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr>
+              <td class="text-break">
+                {{ item.nombreProducto || ('::Pantry:NotAvailable' | abpLocalization) }}
+              </td>
+              <td>
+                @if (editingId() === item.id) {
+                  <input
+                    type="number"
+                    class="form-control form-control-sm"
+                    [(ngModel)]="editForm.cantidad"
+                  />
+                } @else if (hasQuantity(item)) {
+                  {{ item.cantidad }}
+                } @else {
+                  <span class="text-muted">{{ '::Pantry:NotAvailable' | abpLocalization }}</span>
+                }
+              </td>
+              <td>
+                @if (editingId() === item.id) {
+                  <input
+                    type="text"
+                    class="form-control form-control-sm"
+                    [(ngModel)]="editForm.unidad"
+                  />
+                } @else if (hasUnit(item)) {
+                  {{ item.unidad }}
+                } @else {
+                  <span class="text-muted">{{ '::Pantry:NotAvailable' | abpLocalization }}</span>
+                }
+              </td>
+              <td>
+                @if (editingId() === item.id) {
+                  <input
+                    type="date"
+                    class="form-control form-control-sm"
+                    [(ngModel)]="editForm.fechaVencimiento"
+                  />
+                } @else if (item.fechaVencimiento) {
+                  {{ item.fechaVencimiento | date: 'shortDate' }}
+                } @else {
+                  <span class="text-muted">{{ '::Pantry:NotAvailable' | abpLocalization }}</span>
+                }
+              </td>
+              <td>{{ item.estado || ('::Pantry:NotAvailable' | abpLocalization) }}</td>
+              <td>
+                <div class="d-flex flex-wrap gap-1">
+                  @if (editingId() === item.id) {
+                    <button type="button" class="btn btn-sm btn-primary" (click)="saveEdit(item.id)">
+                      {{ '::Pantry:Save' | abpLocalization }}
+                    </button>
+                    <button type="button" class="btn btn-sm btn-secondary" (click)="cancelEdit()">
+                      {{ '::Pantry:Cancel' | abpLocalization }}
+                    </button>
+                  } @else {
+                    <button type="button" class="btn btn-sm btn-outline-primary" (click)="startEdit(item)">
+                      {{ '::Pantry:Edit' | abpLocalization }}
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-success" (click)="markAsConsumed(item.id)">
+                      {{ '::Pantry:MarkConsumed' | abpLocalization }}
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" (click)="deleteItem(item.id)">
+                      {{ '::Pantry:Delete' | abpLocalization }}
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

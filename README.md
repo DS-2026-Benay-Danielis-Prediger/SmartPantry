@@ -90,3 +90,13 @@ You can see the following resources to learn more about your solution and the AB
 
 * [Web Application Development Tutorial](https://abp.io/docs/latest/tutorials/book-store/part-1)
 * [Application Startup Template](https://abp.io/docs/latest/startup-templates/application/index)
+
+## TP 10 - Mi despensa (RF-11)
+
+### Listado
+- El listado de ítems de la despensa se consulta de forma paginada mediante `ListService` (`hookToQuery`) contra `GET /api/app/item-despensa` (`skipCount`, `maxResultCount`, `sorting` e `incluirConsumidos`).
+
+### Criterio de fechas y zona horaria (vs. worker TP 08)
+- `PantryExpirationProcessingService` (invocado por `PantryExpirationWorker`) calcula la fecha de referencia con `_clock.Now.Date` (criterio local según `IClock`).
+- En `PantryComponent` (Angular), las fechas de vencimiento se muestran aplicando la configuración regional de la aplicación (`date: 'shortDate'`) y, al editar, se toma el valor de fecha `YYYY-MM-DD`.
+- Por lo tanto, el criterio de fecha coincide con el aplicado por el worker en el TP 08 (criterio local, sin conversión a UTC).
