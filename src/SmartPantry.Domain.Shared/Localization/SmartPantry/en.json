@@ -1,6 +1,11 @@
 {
   "Culture": "en",
   "Texts": {
+    "Pantry:InvalidQuantity": "Quantity must be greater than or equal to 0.",
+    "Pantry:InvalidDate": "Please enter a valid expiration date.",
+    "Pantry:ErrorSaving": "Could not save changes.",
+    "Pantry:DeleteConfirmationTitle": "Confirm deletion",
+    "Pantry:DeleteConfirmationMessage": "Are you sure you want to delete this pantry item?",
     "Menu:Pantry": "Pantry",
     "Pantry:IncludeConsumed": "Include consumed",
     "Pantry:Loading": "Loading pantry items...",

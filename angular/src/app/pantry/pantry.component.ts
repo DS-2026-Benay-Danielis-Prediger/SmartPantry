@@ -1,23 +1,25 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { ABP, ListService, LocalizationPipe } from '@abp/ng.core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ListService, LocalizationPipe } from '@abp/ng.core';
+import { Confirmation, ConfirmationService } from '@abp/ng.theme.shared';
 import { ItemDespensaService } from '../proxy/despensa';
 import type {
   GetItemDespensaListDto,
   ItemDespensaDto,
-  UpdateItemDespensaDto,
 } from '../proxy/despensa';
 
 @Component({
   selector: 'app-pantry',
   standalone: true,
-  imports: [CommonModule, FormsModule, LocalizationPipe],
+  imports: [CommonModule, ReactiveFormsModule, LocalizationPipe],
   providers: [ListService],
   templateUrl: './pantry.component.html',
 })
 export class PantryComponent implements OnInit {
   private readonly itemDespensaService = inject(ItemDespensaService);
+  private readonly fb = inject(FormBuilder);
+  private readonly confirmation = inject(ConfirmationService);
   readonly list = inject(ListService);
 
   items = signal<ItemDespensaDto[]>([]);
@@ -26,12 +28,19 @@ export class PantryComponent implements OnInit {
   hasError = signal<boolean>(false);
   includeConsumed = signal<boolean>(false);
   editingId = signal<string | null>(null);
+  saving = signal<boolean>(false);
+  editError = signal<string | null>(null);
 
-  editForm: UpdateItemDespensaDto = {
-    cantidad: 1,
-    unidad: '',
-    fechaVencimiento: null,
-  };
+  editForm = this.fb.group({
+    cantidad: this.fb.control<number>(0, {
+      nonNullable: true,
+      validators: [Validators.required, Validators.min(0)],
+    }),
+    unidad: this.fb.control<string>('', {
+      nonNullable: true,
+    }),
+    fechaVencimiento: this.fb.control<string | null>(null),
+  });
 
   ngOnInit(): void {
     this.hookToList();
@@ -86,29 +95,57 @@ export class PantryComponent implements OnInit {
   }
 
   startEdit(item: ItemDespensaDto): void {
+    this.editError.set(null);
     this.editingId.set(item.id ?? null);
-    this.editForm = {
-      cantidad: item.cantidad ?? 1,
+    this.editForm.reset({
+      cantidad: item.cantidad ?? 0,
       unidad: item.unidad ?? '',
       fechaVencimiento: item.fechaVencimiento ? item.fechaVencimiento.slice(0, 10) : null,
-    };
+    });
   }
 
   cancelEdit(): void {
+    this.editError.set(null);
     this.editingId.set(null);
   }
 
   saveEdit(id?: string): void {
-    if (!id) return;
-    this.itemDespensaService.update(id, this.editForm).subscribe({
-      next: () => {
-        this.editingId.set(null);
-        this.loadItems();
-      },
-      error: () => {
-        this.hasError.set(true);
-      },
-    });
+    if (!id || this.saving()) return;
+
+    if (this.editForm.invalid) {
+      this.editForm.markAllAsTouched();
+      return;
+    }
+
+    const raw = this.editForm.getRawValue();
+    if (raw.fechaVencimiento && Number.isNaN(Date.parse(raw.fechaVencimiento))) {
+      this.editForm.controls.fechaVencimiento.setErrors({ invalidDate: true });
+      this.editForm.markAllAsTouched();
+      return;
+    }
+
+    this.saving.set(true);
+    this.editError.set(null);
+
+    this.itemDespensaService
+      .update(id, {
+        cantidad: raw.cantidad,
+        unidad: raw.unidad.trim().length > 0 ? raw.unidad.trim() : null,
+        fechaVencimiento: raw.fechaVencimiento || null,
+      })
+      .subscribe({
+        next: () => {
+          this.saving.set(false);
+          this.editingId.set(null);
+          this.loadItems();
+        },
+        error: err => {
+          this.saving.set(false);
+          this.editError.set(
+            err?.error?.error?.message || '::Pantry:ErrorSaving'
+          );
+        },
+      });
   }
 
   markAsConsumed(id?: string): void {
@@ -121,9 +158,18 @@ export class PantryComponent implements OnInit {
 
   deleteItem(id?: string): void {
     if (!id) return;
-    this.itemDespensaService.delete(id).subscribe({
-      next: () => this.loadItems(),
-      error: () => this.hasError.set(true),
-    });
+
+    this.confirmation
+      .warn('::Pantry:DeleteConfirmationMessage', '::Pantry:DeleteConfirmationTitle')
+      .subscribe(status => {
+        if (status !== Confirmation.Status.confirm) {
+          return;
+        }
+
+        this.itemDespensaService.delete(id).subscribe({
+          next: () => this.loadItems(),
+          error: () => this.hasError.set(true),
+        });
+      });
   }
 }

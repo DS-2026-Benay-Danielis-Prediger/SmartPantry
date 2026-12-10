@@ -100,3 +100,6 @@ You can see the following resources to learn more about your solution and the AB
 - `PantryExpirationProcessingService` (invocado por `PantryExpirationWorker`) calcula la fecha de referencia con `_clock.Now.Date` (criterio local según `IClock`).
 - En `PantryComponent` (Angular), las fechas de vencimiento se muestran aplicando la configuración regional de la aplicación (`date: 'shortDate'`) y, al editar, se toma el valor de fecha `YYYY-MM-DD`.
 - Por lo tanto, el criterio de fecha coincide con el aplicado por el worker en el TP 08 (criterio local, sin conversión a UTC).
+
+### Ítems consumidos (regla de negocio 6)
+- Los ítems marcados como consumidos no se eliminan automáticamente; se conservan en el historial y se muestran de forma diferenciada al activar `Incluir consumidos`.

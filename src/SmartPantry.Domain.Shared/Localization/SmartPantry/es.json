@@ -1,6 +1,11 @@
 {
   "culture": "es",
   "texts": {
+    "Pantry:InvalidQuantity": "La cantidad debe ser mayor o igual a 0.",
+    "Pantry:InvalidDate": "Ingresá una fecha de vencimiento válida.",
+    "Pantry:ErrorSaving": "No se pudieron guardar los cambios.",
+    "Pantry:DeleteConfirmationTitle": "Confirmar eliminación",
+    "Pantry:DeleteConfirmationMessage": "¿Seguro que querés eliminar este ítem de la despensa?",
     "Menu:Pantry": "Mi despensa",
     "Pantry:IncludeConsumed": "Incluir consumidos",
     "Pantry:Loading": "Cargando ítems de la despensa...",
