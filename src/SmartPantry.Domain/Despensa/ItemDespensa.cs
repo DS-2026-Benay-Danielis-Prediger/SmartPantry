@@ -1,10 +1,14 @@
 ﻿using System;
 using Volo.Abp.Domain.Entities.Auditing;
 
+namespace SmartPantry.Despensa;
+
 public class ItemDespensa : FullAuditedAggregateRoot<Guid>
 {
-    public Guid PropietarioId { get; set; } // Identificador del propietario (sin usar ICurrentUser)
-    public Guid ProductoId { get; set; }   // Referencia al producto
-    public string Estado { get; set; }       // Ej: Activo, Consumido, etc.
-    public DateTime? FechaVencimiento { get; set; } // Opcional
+    public Guid PropietarioId { get; set; }
+    public Guid ProductoId { get; set; }
+    public string Estado { get; set; } = "Activo";
+    public DateTime? FechaVencimiento { get; set; }
+    public float? Cantidad { get; set; }
+    public string? Unidad { get; set; }
 }
