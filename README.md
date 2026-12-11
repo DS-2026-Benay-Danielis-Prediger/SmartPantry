@@ -103,3 +103,7 @@ You can see the following resources to learn more about your solution and the AB
 
 ### Ítems consumidos (regla de negocio 6)
 - Los ítems marcados como consumidos no se eliminan automáticamente; se conservan en el historial y se muestran de forma diferenciada al activar `Incluir consumidos`.
+### Manejo de errores
+
+- En el frontend (`PantryComponent`), las operaciones con `ItemDespensaService` manejan fallos con `catchError(() => EMPTY)` para evitar que el flujo emita valores que pisen el estado de error o de carga, actualizando las señales de error (`hasError` / `editError`), mostrando mensajes localizados con opción de reintentar y desactivando el estado de carga.
+- En el backend (`ItemDespensaAppService`), `GetListAsync` filtra los registros por el usuario autenticado (`PropietarioId == CurrentUser.GetId()`), y las operaciones de lectura/modificación/eliminación de un ítem pasan por `GetOwnedItemAsync`, lanzando `EntityNotFoundException` si el ítem no existe o pertenece a otro usuario.
