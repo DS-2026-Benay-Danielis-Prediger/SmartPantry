@@ -25,7 +25,7 @@ export class PantryComponent implements OnInit {
 
   items = signal<ItemDespensaDto[]>([]);
   totalCount = signal<number>(0);
-  loading = signal<boolean>(false);
+  loading = signal<boolean>(true);
   hasError = signal<boolean>(false);
   includeConsumed = signal<boolean>(false);
   editingId = signal<string | null>(null);
@@ -39,6 +39,7 @@ export class PantryComponent implements OnInit {
     }),
     unidad: this.fb.control<string>('', {
       nonNullable: true,
+      validators: [Validators.maxLength(50)],
     }),
     fechaVencimiento: this.fb.control<string | null>(null),
   });
@@ -47,15 +48,19 @@ export class PantryComponent implements OnInit {
     this.hookToList();
   }
 
- private hookToList(): void {
+  private hookToList(): void {
+    this.loading.set(true);
+    this.hasError.set(false);
+
     const queryCreator = (query: { skipCount?: number; maxResultCount?: number; sorting?: string }) => {
+      this.loading.set(true);
       const input: GetItemDespensaListDto = {
         incluirConsumidos: this.includeConsumed(),
         skipCount: query.skipCount ?? 0,
         maxResultCount: query.maxResultCount ?? 10,
         sorting: query.sorting,
       };
-     return this.itemDespensaService.getList(input).pipe(
+      return this.itemDespensaService.getList(input).pipe(
         catchError(() => {
           this.items.set([]);
           this.totalCount.set(0);

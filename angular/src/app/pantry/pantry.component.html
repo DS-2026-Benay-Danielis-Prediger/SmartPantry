@@ -82,6 +82,11 @@
                       class="form-control form-control-sm"
                       formControlName="unidad"
                     />
+                    @if (editForm.controls.unidad.touched && editForm.controls.unidad.hasError('maxlength')) {
+                      <div class="text-danger small mt-1">
+                        {{ '::Pantry:UnitMaxLength' | abpLocalization }}
+                      </div>
+                    }
                   } @else if (hasUnit(item)) {
                     {{ item.unidad }}
                   } @else {
