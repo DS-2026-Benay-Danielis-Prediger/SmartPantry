@@ -108,6 +108,22 @@ export class PantryComponent implements OnInit {
     return Boolean(item.unidad && item.unidad.trim().length > 0);
   }
 
+  isConsumed(estado?: string | null): boolean {
+    const normalized = (estado ?? '').trim().toLowerCase();
+    return normalized === 'consumido' || normalized === 'consumed';
+  }
+
+  getStatusLocalizationKey(estado?: string | null): string {
+    const normalized = (estado ?? '').trim().toLowerCase();
+    if (normalized === 'activo' || normalized === 'active') {
+      return '::Pantry:StatusActive';
+    }
+    if (normalized === 'consumido' || normalized === 'consumed') {
+      return '::Pantry:StatusConsumed';
+    }
+    return '::Pantry:NotAvailable';
+  }
+
   startEdit(item: ItemDespensaDto): void {
     this.editError.set(null);
     this.editingId.set(item.id ?? null);

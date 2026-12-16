@@ -1,6 +1,7 @@
 {
   "culture": "es",
   "texts": {
+    "Pantry:UnitMaxLength": "La unidad no puede superar los 50 caracteres.",
     "Pantry:InvalidQuantity": "La cantidad debe ser mayor o igual a 0.",
     "Pantry:InvalidDate": "Ingresá una fecha de vencimiento válida.",
     "Pantry:ErrorSaving": "No se pudieron guardar los cambios.",
@@ -9,7 +10,7 @@
     "Menu:Pantry": "Mi despensa",
     "Pantry:IncludeConsumed": "Incluir consumidos",
     "Pantry:Loading": "Cargando ítems de la despensa...",
-    "Pantry:ErrorLoading": "Ocurrió un error al cargar la despensa.",
+    "Pantry:ErrorLoading": "No se pudieron cargar los ítems de la despensa. Revisá tu conexión y tocá Reintentar.",
     "Pantry:Retry": "Reintentar",
     "Pantry:EmptyList": "No hay ítems en la despensa.",
     "Pantry:NotAvailable": "No disponible",
@@ -18,6 +19,8 @@
     "Pantry:Unit": "Unidad",
     "Pantry:ExpirationDate": "Vencimiento",
     "Pantry:Status": "Estado",
+    "Pantry:StatusActive": "Activo",
+    "Pantry:StatusConsumed": "Consumido",
     "Pantry:Actions": "Acciones",
     "Pantry:Edit": "Editar",
     "Pantry:Save": "Guardar",
