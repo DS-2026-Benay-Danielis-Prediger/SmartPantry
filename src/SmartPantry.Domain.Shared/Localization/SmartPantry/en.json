@@ -1,6 +1,7 @@
 {
   "Culture": "en",
   "Texts": {
+    "Pantry:UnitMaxLength": "The unit cannot exceed 50 characters.",
     "Pantry:InvalidQuantity": "Quantity must be greater than or equal to 0.",
     "Pantry:InvalidDate": "Please enter a valid expiration date.",
     "Pantry:ErrorSaving": "Could not save changes.",
@@ -9,7 +10,7 @@
     "Menu:Pantry": "Pantry",
     "Pantry:IncludeConsumed": "Include consumed",
     "Pantry:Loading": "Loading pantry items...",
-    "Pantry:ErrorLoading": "Failed to load pantry items.",
+    "Pantry:ErrorLoading": "Could not load pantry items. Check your connection and try again.",
     "Pantry:Retry": "Retry",
     "Pantry:EmptyList": "There are no items in the pantry.",
     "Pantry:NotAvailable": "Not available",
@@ -18,6 +19,8 @@
     "Pantry:Unit": "Unit",
     "Pantry:ExpirationDate": "Expiration date",
     "Pantry:Status": "Status",
+    "Pantry:StatusActive": "Active",
+    "Pantry:StatusConsumed": "Consumed",
     "Pantry:Actions": "Actions",
     "Pantry:Edit": "Edit",
     "Pantry:Save": "Save",

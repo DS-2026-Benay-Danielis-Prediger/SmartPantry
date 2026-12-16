@@ -1,6 +1,7 @@
 {
   "culture": "es",
   "texts": {
+    "Pantry:UnitMaxLength": "La unidad no puede superar los 50 caracteres.",
     "Pantry:InvalidQuantity": "La cantidad debe ser mayor o igual a 0.",
     "Pantry:InvalidDate": "Ingresá una fecha de vencimiento válida.",
     "Pantry:ErrorSaving": "No se pudieron guardar los cambios.",

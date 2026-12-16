@@ -52,7 +52,7 @@
           </thead>
           <tbody>
             @for (item of items(); track item.id) {
-              <tr [class.table-secondary]="item.estado === 'Consumido'">
+              <tr [class.table-secondary]="isConsumed(item.estado)">
                 <td class="text-break">
                   {{ item.nombreProducto || ('::Pantry:NotAvailable' | abpLocalization) }}
                 </td>
@@ -111,7 +111,7 @@
                     <span class="text-muted">{{ '::Pantry:NotAvailable' | abpLocalization }}</span>
                   }
                 </td>
-                <td>{{ item.estado || ('::Pantry:NotAvailable' | abpLocalization) }}</td>
+                <td>{{ getStatusLocalizationKey(item.estado) | abpLocalization }}</td>
                 <td>
                   <div class="d-flex flex-wrap gap-1">
                     @if (editingId() === item.id) {
@@ -138,7 +138,7 @@
                       >
                         {{ '::Pantry:Edit' | abpLocalization }}
                       </button>
-                      @if (item.estado !== 'Consumido') {
+                      @if (!isConsumed(item.estado)) {
                         <button
                           type="button"
                           class="btn btn-sm btn-outline-success"
